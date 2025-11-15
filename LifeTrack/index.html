@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>LifeTrack — Smart Health Companion</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- CHARTS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.min.js"></script>
+
+  <!-- Tesseract.js -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@2.1.5/dist/tesseract.min.js"></script>
+</head>
+
+<body>
+  <div class="app">
+
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo">💚</div>
+        <div>
+          <h1>LifeTrack</h1>
+          <p class="tag">Smart Health Companion</p>
+        </div>
+      </div>
+      <div id="userNameDisplay" class="user-name"></div>
+    </header>
+
+    <main id="screens">
+
+      <!-- HOME -->
+      <section id="screen-home" class="screen active">
+        <div class="card center-card">
+          <h2>Welcome to LifeTrack</h2>
+          <p>Early warnings • Doctor connect • Family alerts • Report analyzer</p>
+          <input id="inputName" placeholder="Your name" />
+          <button id="btnStart">Start</button>
+          <div class="muted">Prototype Demo — Works offline</div>
+        </div>
+      </section>
+
+      <!-- INPUT -->
+      <section id="screen-input" class="screen">
+        <div class="card">
+          <h2>Enter Daily Health Data</h2>
+          <label>Date</label>
+          <input id="date" type="date" />
+
+          <label>BP (Systolic)</label>
+          <input id="bp" type="number" placeholder="120">
+
+          <label>Sugar (mg/dL)</label>
+          <input id="sugar" type="number" placeholder="95">
+
+          <label>Heart Rate (bpm)</label>
+          <input id="hr" type="number" placeholder="72">
+
+          <label>Steps</label>
+          <input id="steps" type="number" placeholder="5000">
+
+          <label>Sleep (Hours)</label>
+          <input id="sleep" type="number" step="0.1" placeholder="6.5" />
+
+          <div class="row">
+            <button id="btnAnalyze">Analyze</button>
+            <button id="btnViewDashboard">Dashboard</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANALYZING -->
+      <section id="screen-analyzing" class="screen">
+        <div class="card center-card">
+          <h2>Analyzing Your Health...</h2>
+          <div class="progress"></div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section id="screen-dashboard" class="screen">
+
+        <div class="top-row">
+          <h2>Dashboard</h2>
+          <div class="score-box">
+            <div>Health Score</div>
+            <div id="healthScore">—</div>
+          </div>
+        </div>
+
+        <div class="cards-row">
+          <div class="stat-card">
+            <div>BP</div>
+            <div id="latestBP">—</div>
+          </div>
+          <div class="stat-card">
+            <div>Sugar</div>
+            <div id="latestSugar">—</div>
+          </div>
+          <div class="stat-card">
+            <div>Steps</div>
+            <div id="latestSteps">—</div>
+          </div>
+        </div>
+
+        <div class="chart-area">
+          <div class="chart-card"><h3>BP Trend</h3><canvas id="bpChart"></canvas></div>
+          <div class="chart-card"><h3>Sugar Trend</h3><canvas id="sugarChart"></canvas></div>
+        </div>
+
+        <div class="analysis-card" id="interpretationBox">
+          <h3>Interpretation</h3>
+          <ul id="interpretationList"></ul>
+        </div>
+
+        <div class="row small-gap">
+          <button id="btnTips">Tips</button>
+          <button id="btnPlan">Daily Plan</button>
+          <button id="btnChat">Chatbot</button>
+          <button id="btnFamily">Family & Doctors</button>
+          <button id="btnUpload">Upload Report</button>
+          <button id="btnNewEntry">New Entry</button>
+        </div>
+
+      </section>
+
+      <!-- TIPS -->
+      <section id="screen-tips" class="screen">
+        <div class="card">
+          <h2>Personalized Tips</h2>
+          <div id="tipsList"></div>
+          <button class="btnBack">Back</button>
+        </div>
+      </section>
+
+      <!-- PLAN -->
+      <section id="screen-plan" class="screen">
+        <div class="card">
+          <h2>Daily Plan</h2>
+          <div id="planList"></div>
+          <button class="btnBack">Back</button>
+        </div>
+      </section>
+
+      <!-- CHATBOT -->
+      <section id="screen-chat" class="screen">
+        <div class="card">
+          <h2>Health Assistant</h2>
+          <div id="chatWindow" class="chat-window"></div>
+          <div class="row">
+            <input id="chatInput" placeholder="Ask me anything...">
+            <button id="chatSend">Send</button>
+          </div>
+          <button class="btnBack">Back</button>
+        </div>
+      </section>
+
+      <!-- FAMILY / DOCTORS -->
+      <section id="screen-family" class="screen">
+        <div class="card">
+          <h2>Family & Doctors</h2>
+
+          <h3>Family</h3>
+          <div id="familyList"></div>
+
+          <div class="row">
+            <input id="familyName" placeholder="Name">
+            <input id="familyPhone" placeholder="Phone">
+            <button id="btnAddFamily">Add</button>
+          </div>
+
+          <hr>
+
+          <h3>Doctors</h3>
+          <div id="doctorList"></div>
+
+          <button class="btnBack">Back</button>
+        </div>
+      </section>
+
+      <!-- REPORT UPLOAD -->
+      <section id="screen-upload" class="screen">
+        <div class="card">
+          <h2>Upload Report</h2>
+          <textarea id="reportText" placeholder="Paste report text..." rows="6"></textarea>
+
+          <div class="row">
+            <input id="reportFile" type="file" accept=".pdf,image/*">
+            <button id="btnAnalyzeReport">Analyze</button>
+          </div>
+
+          <div id="reportResult" class="muted"></div>
+          <button class="btnBack">Back</button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
